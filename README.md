@@ -1,8 +1,8 @@
-# RedBull Tracker
+# RedBullWidget
 
 A Windows taskbar widget to track your Red Bull consumption.
 
-![RedBull Tracker Widget](docs/screenshot.png)
+![RedBullWidget](docs/screenshot.png)
 
 ## Features
 
@@ -14,7 +14,7 @@ A Windows taskbar widget to track your Red Bull consumption.
 
 ## Installation
 
-1. Download `RedBullTracker-vX.Y.Z-win-x64.exe` from [Releases](https://github.com/DrDraxi/redbull-tracker/releases)
+1. Download `RedBullWidget-vX.Y.Z-win-x64.exe` from [Releases](https://github.com/DrDraxi/redbull-widget/releases)
 2. Run it. The widget appears next to the system tray. No installer or .NET runtime needed.
 
 ## Usage
@@ -27,7 +27,9 @@ A Windows taskbar widget to track your Red Bull consumption.
 
 ## Configuration
 
-Configuration is stored in `%LOCALAPPDATA%\RedBullTracker\config.json` (menu → *Edit settings…*):
+Upgrading from RedBullTracker (v4 and older): your settings and stock in `%LOCALAPPDATA%\RedBullTracker` are copied over on first start.
+
+Configuration is stored in `%LOCALAPPDATA%\RedBullWidget\config.json` (menu → *Edit settings…*):
 
 ```json
 {
@@ -57,14 +59,14 @@ This is a monorepo. The widget lives in `apps/widget/`; the API lives in `apps/a
 
 ```bash
 # Clone with submodules
-git clone --recursive https://github.com/DrDraxi/redbull-tracker.git
+git clone --recursive https://github.com/DrDraxi/redbull-widget.git
 cd redbull-tracker
 
 # Build
 dotnet build -p:Platform=x64
 
 # Run
-dotnet run --project apps/widget/RedBullTracker.csproj -p:Platform=x64
+dotnet run --project apps/widget/RedBullWidget.csproj -p:Platform=x64
 ```
 
 ## Requirements

@@ -1,7 +1,7 @@
 using System.Text;
-using RedBullTracker;
+using RedBullWidget;
 
-namespace RedBullTracker.Tests;
+namespace RedBullWidget.Tests;
 
 public class StockParseTests
 {

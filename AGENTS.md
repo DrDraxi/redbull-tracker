@@ -4,7 +4,7 @@ This file provides guidance to OpenAI Codex and other AI coding agents when work
 
 ## Project Overview
 
-RedBull Tracker is a Windows taskbar widget that tracks Red Bull consumption. It displays cans visually in the taskbar, allowing quick add/remove with mouse clicks. Rendered with Direct2D via the TaskbarWidget submodule and published as a NativeAOT exe. Supports offline mode with local persistence and configurable can types.
+RedBullWidget is a Windows taskbar widget that tracks Red Bull consumption. It displays cans visually in the taskbar, allowing quick add/remove with mouse clicks. Rendered with Direct2D via the TaskbarWidget submodule and published as a NativeAOT exe. Supports offline mode with local persistence and configurable can types.
 
 ## Setup
 
@@ -18,26 +18,26 @@ Requirements:
 ```bash
 # Build / run (JIT, fast iteration)
 dotnet build -p:Platform=x64
-dotnet run --project apps/widget/RedBullTracker.csproj -p:Platform=x64
+dotnet run --project apps/widget/RedBullWidget.csproj -p:Platform=x64
 
 # Publish the release exe: NativeAOT, single ~2 MB native file
 # (needs the VS "Desktop development with C++" workload; vswhere.exe must be on PATH)
-dotnet publish apps/widget/RedBullTracker.csproj -c Release -r win-x64 -p:Platform=x64 -o publish
+dotnet publish apps/widget/RedBullWidget.csproj -c Release -r win-x64 -p:Platform=x64 -o publish
 
 # Build against a local taskbar-widget checkout instead of the submodule
-dotnet build apps/widget/RedBullTracker.csproj -p:Platform=x64 -p:TaskbarWidgetDir=../taskbar-widget
+dotnet build apps/widget/RedBullWidget.csproj -p:Platform=x64 -p:TaskbarWidgetDir=../taskbar-widget
 ```
 
 ```bash
 # Widget tests
-dotnet test apps/widget/Tests/RedBullTracker.Tests.csproj -p:Platform=x64
+dotnet test apps/widget/Tests/RedBullWidget.Tests.csproj -p:Platform=x64
 ```
 
 ## Architecture
 
 ### Solution Structure
 
-- **RedBullTracker** (`apps/widget/`): the widget app, .NET 10 NativeAOT
+- **RedBullWidget** (`apps/widget/`): the widget app, .NET 10 NativeAOT
 - **API** (`apps/api/`): Flask + SQLite backend
 - **TaskbarWidget** (`lib/taskbar-widget/`): git submodule. Direct2D-rendered taskbar widget toolkit with shared, deterministic cross-widget positioning
 
@@ -64,11 +64,11 @@ apps/widget/
 - API mode polls every 5 s on the thread pool and posts results to the UI thread. Drinks are optimistic, and the next poll reconciles them.
 - A half-configured API (`apiUrl` without `apiToken`) is shown in the tooltip instead of crashing.
 - 3D cans: each `CanVisual` owns a `PixelCanvas`; `CanRenderer` re-renders it only when its `CanPose` changes, and draw callbacks call `RequestFrame()` only while animating, so idle CPU is zero. The widget sets `OverflowTop` so hovered/falling cans can draw above the taskbar.
-- Tune the look with `RedBullTracker.exe --preview sheet.bmp` (renders rest, hover, add and drink frames large).
+- Tune the look with `RedBullWidget.exe --preview sheet.bmp` (renders rest, hover, add and drink frames large).
 
 ### Data Storage
 
-All data stored in `%LOCALAPPDATA%\RedBullTracker\`:
+All data stored in `%LOCALAPPDATA%\RedBullWidget\`:
 - `config.json`: `rightClickCan` (default `default`), `shiftRightClickCan` (default `sugarfree`), `apiUrl`, `apiToken`, `startWithWindows`. `REDBULL_API_URL` / `REDBULL_API_TOKEN` override. Legacy `canType` is only used to import `count.txt`.
 - `counts.json`: offline counts per can type
 - `count.txt`: pre-v4.1 single-type count, imported into `counts.json` once

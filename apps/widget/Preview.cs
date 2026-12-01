@@ -1,10 +1,10 @@
 using System.Runtime.InteropServices;
 using TaskbarWidget;
 
-namespace RedBullTracker;
+namespace RedBullWidget;
 
 /// <summary>
-/// Developer aid: <c>RedBullTracker.exe --preview out.bmp</c> renders a contact sheet of can poses
+/// Developer aid: <c>RedBullWidget.exe --preview out.bmp</c> renders a contact sheet of can poses
 /// (rest, hover, add and drink animations) at large scale, for tuning the 3D look without the taskbar.
 /// </summary>
 public static class Preview

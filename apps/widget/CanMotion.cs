@@ -1,6 +1,6 @@
 using TaskbarWidget;
 
-namespace RedBullTracker;
+namespace RedBullWidget;
 
 /// <summary>One can on the taskbar, with its animation state and its own render buffer.</summary>
 public sealed class CanVisual

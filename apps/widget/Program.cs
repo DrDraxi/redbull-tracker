@@ -1,6 +1,6 @@
 using TaskbarWidget;
 
-namespace RedBullTracker;
+namespace RedBullWidget;
 
 public static class Program
 {

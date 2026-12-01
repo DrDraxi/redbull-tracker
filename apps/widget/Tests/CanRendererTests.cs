@@ -1,7 +1,7 @@
-using RedBullTracker;
+using RedBullWidget;
 using TaskbarWidget;
 
-namespace RedBullTracker.Tests;
+namespace RedBullWidget.Tests;
 
 public class CanRendererTests
 {

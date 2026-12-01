@@ -1,6 +1,6 @@
 using TaskbarWidget;
 
-namespace RedBullTracker;
+namespace RedBullWidget;
 
 /// <summary>
 /// The can's label as a wrap-around texture (angle × height), unprojected from front-view art.

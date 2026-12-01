@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [v5.0.0] - 2026-12-01
+
+### Changed
+- Renamed to **RedBullWidget** (was RedBullTracker), together with the repo (`DrDraxi/redbull-widget`) and the exe (`RedBullWidget-<version>-win-x64.exe`)
+- Settings and stock now live in `%LOCALAPPDATA%\RedBullWidget`. On first start they're copied from `%LOCALAPPDATA%\RedBullTracker`, which is left as a backup
+- The old "RedBullTracker" startup entry is removed; the widget registers itself as "RedBullWidget"
+
 ## [v4.3.1] - 2026-12-01
 
 ### Changed

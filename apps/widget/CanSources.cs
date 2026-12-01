@@ -1,7 +1,7 @@
 using System.Text.Json;
 using TaskbarWidget;
 
-namespace RedBullTracker;
+namespace RedBullWidget;
 
 /// <summary>Where the cans come from. All members are used on the UI thread only.</summary>
 public interface ICanSource
@@ -92,7 +92,7 @@ public sealed class OfflineCans : ICanSource
     }
 }
 
-/// <summary>Stock synced from the RedBull Tracker API (GET /api/v1/stock, POST /api/v1/adjust).</summary>
+/// <summary>Stock synced from the Red Bull Tracker API (GET /api/v1/stock, POST /api/v1/adjust).</summary>
 public sealed class ApiCans : ICanSource
 {
     static readonly TimeSpan PollInterval = TimeSpan.FromSeconds(5);

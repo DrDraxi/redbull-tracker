@@ -10,7 +10,7 @@ docs/
 # .NET widget app and its submodule - not part of the API deploy
 apps/widget/
 lib/
-RedBullTracker.sln
+RedBullWidget.sln
 publish/
 **/[Bb]in/
 **/[Oo]bj/

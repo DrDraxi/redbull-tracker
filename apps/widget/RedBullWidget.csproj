@@ -2,7 +2,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
-    <RootNamespace>RedBullTracker</RootNamespace>
+    <RootNamespace>RedBullWidget</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Platforms>x64;ARM64</Platforms>
     <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
@@ -34,10 +34,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Assets\*.png" LogicalName="RedBullTracker.Assets.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Assets\*.png" LogicalName="RedBullWidget.Assets.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="RedBullTracker.Tests" />
+    <InternalsVisibleTo Include="RedBullWidget.Tests" />
   </ItemGroup>
 </Project>

@@ -6,13 +6,13 @@ on:
     paths:
       - 'apps/widget/**'
       - 'lib/taskbar-widget/**'
-      - 'RedBullTracker.sln'
+      - 'RedBullWidget.sln'
       - '.github/workflows/ci-widget.yml'
   pull_request:
     paths:
       - 'apps/widget/**'
       - 'lib/taskbar-widget/**'
-      - 'RedBullTracker.sln'
+      - 'RedBullWidget.sln'
       - '.github/workflows/ci-widget.yml'
 
 jobs:
@@ -46,17 +46,17 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore dependencies
-        run: dotnet restore RedBullTracker.sln
+        run: dotnet restore RedBullWidget.sln
 
       - name: Build (Debug)
-        run: dotnet build RedBullTracker.sln --configuration Debug --no-restore
+        run: dotnet build RedBullWidget.sln --configuration Debug --no-restore
 
       - name: Test
-        run: dotnet test apps/widget/Tests/RedBullTracker.Tests.csproj --configuration Debug --no-restore -p:Platform=x64
+        run: dotnet test apps/widget/Tests/RedBullWidget.Tests.csproj --configuration Debug --no-restore -p:Platform=x64
 
       - name: Publish NativeAOT exe (Release x64)
         run: |
-          dotnet publish apps/widget/RedBullTracker.csproj `
+          dotnet publish apps/widget/RedBullWidget.csproj `
             --configuration Release `
             --runtime ${{ env.RID }} `
             -p:Platform=${{ env.PLATFORM }} `
@@ -66,6 +66,6 @@ jobs:
       - name: Upload Portable exe
         uses: actions/upload-artifact@v4
         with:
-          name: RedBullTracker-portable-${{ env.RID }}
-          path: publish/${{ env.RID }}/RedBullTracker.exe
+          name: RedBullWidget-portable-${{ env.RID }}
+          path: publish/${{ env.RID }}/RedBullWidget.exe
           retention-days: 3

@@ -53,7 +53,7 @@ $env:REDBULL_API_TOKEN = "<the API_TOKEN you set above>"
 Then launch the widget:
 
 ```powershell
-dotnet run --project apps/widget/RedBullTracker.csproj -p:Platform=x64
+dotnet run --project apps/widget/RedBullWidget.csproj -p:Platform=x64
 ```
 
 ## Updating env vars later

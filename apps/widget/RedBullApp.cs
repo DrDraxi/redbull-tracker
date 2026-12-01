@@ -1,6 +1,6 @@
 using TaskbarWidget;
 
-namespace RedBullTracker;
+namespace RedBullWidget;
 
 /// <summary>
 /// One 3D can per Red Bull in stock. Hovering pops a can out above the taskbar and tips its lid towards
@@ -9,7 +9,7 @@ namespace RedBullTracker;
 /// </summary>
 public sealed class RedBullApp
 {
-    const string AppName = "RedBullTracker";
+    const string AppName = "RedBullWidget";
     const float CanW = CanMotion.CanW, CanH = CanMotion.CanH;
     const int MaxVisibleCans = 12;
     static readonly TextStyle MoreStyle = new(12, 600);
@@ -25,6 +25,7 @@ public sealed class RedBullApp
 
     public void Start()
     {
+        AppKit.SetStartWithWindows("RedBullTracker", false); // the name before v5
         AppKit.SetStartWithWindows(AppName, _config.StartWithWindows);
 
         _widget = new Widget("RedBull", Build, new WidgetOptions
@@ -33,7 +34,7 @@ public sealed class RedBullApp
             MenuModifier = MenuModifier.Ctrl,
             OverflowTop = CanMotion.Overflow, // cans pop out above the taskbar
             // Shown in the bubble while the widget is dragged off the taskbar (e.g. to another monitor).
-            Icon = WidgetImage.FromResource(typeof(RedBullApp).Assembly, "RedBullTracker.Assets.redbull-default.png"),
+            Icon = WidgetImage.FromResource(typeof(RedBullApp).Assembly, "RedBullWidget.Assets.redbull-default.png"),
         });
 
         var (mode, problem) = _config.Mode;
@@ -61,7 +62,7 @@ public sealed class RedBullApp
         var asm = typeof(RedBullApp).Assembly;
         CanLabel Load(string name, bool grey = false)
         {
-            var img = WidgetImage.FromResource(asm, $"RedBullTracker.Assets.{name}.png");
+            var img = WidgetImage.FromResource(asm, $"RedBullWidget.Assets.{name}.png");
             var (w, h) = img.NaturalSize;
             // The art's straight body spans ~3%..95% of its height; above/below are the rounded ends,
             // which the renderer models as metal neck and base.
@@ -102,7 +103,7 @@ public sealed class RedBullApp
         if (_visuals.Count == 0)
         {
             // Nothing in stock: the flat can "shadow", lifting slightly on hover.
-            _emptyImage ??= WidgetImage.FromResource(typeof(RedBullApp).Assembly, "RedBullTracker.Assets.redbull-empty.png");
+            _emptyImage ??= WidgetImage.FromResource(typeof(RedBullApp).Assembly, "RedBullWidget.Assets.redbull-empty.png");
             var empty = _emptyImage;
             ui.Custom(CanW, CanH, (g, s) => g.Image(empty, 0, -1.25f * s.Hover, CanW, CanH, loading ? 0.35f : 0.6f));
         }
@@ -202,7 +203,7 @@ public sealed class RedBullApp
     (string, string) Tooltip(ICanSource src, bool loading)
     {
         var lines = new List<string>();
-        if (src.Problem != null && src is BrokenCans) return ("Red Bull Tracker", $"{src.Problem}\nRight-click to edit settings");
+        if (src.Problem != null && src is BrokenCans) return ("RedBullWidget", $"{src.Problem}\nRight-click to edit settings");
 
         if (loading) lines.Add("Loading stock…");
         else if (src.Total == 0) lines.Add("None left in stock");

@@ -14,6 +14,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\RedBullTracker.csproj" />
+    <ProjectReference Include="..\RedBullWidget.csproj" />
   </ItemGroup>
 </Project>

@@ -1,12 +1,12 @@
 using TaskbarWidget;
 
-namespace RedBullTracker;
+namespace RedBullWidget;
 
 /// <summary>How the widget gets its numbers.</summary>
 public enum CanMode { Offline, Api, Misconfigured }
 
 /// <summary>
-/// %LOCALAPPDATA%\RedBullTracker\config.json: rightClickCan, shiftRightClickCan, apiUrl, apiToken,
+/// %LOCALAPPDATA%\RedBullWidget\config.json: rightClickCan, shiftRightClickCan, apiUrl, apiToken,
 /// startWithWindows (canType is only used to import an old count.txt). REDBULL_API_URL /
 /// REDBULL_API_TOKEN environment variables override the file.
 /// </summary>
@@ -16,7 +16,7 @@ public sealed class RedBullConfig
 
     public RedBullConfig(string? dataDir = null)
     {
-        DataDir = dataDir ?? AppKit.DataDir("RedBullTracker");
+        DataDir = dataDir ?? AppKit.DataDir("RedBullWidget", previousName: "RedBullTracker"); // renamed in v5
         _json = new JsonConfig(Path.Combine(DataDir, "config.json"));
         if (!_json.Exists)
         {

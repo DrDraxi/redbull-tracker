@@ -27,7 +27,7 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore dependencies
-        run: dotnet restore RedBullTracker.sln
+        run: dotnet restore RedBullWidget.sln
 
       - name: Get version from tag
         id: version
@@ -68,7 +68,7 @@ jobs:
       # 1. Build portable single-file exe
       - name: Publish NativeAOT exe
         run: |
-          dotnet publish apps/widget/RedBullTracker.csproj `
+          dotnet publish apps/widget/RedBullWidget.csproj `
             --configuration Release `
             --runtime ${{ env.RID }} `
             -p:Platform=${{ env.PLATFORM }} `
@@ -80,15 +80,15 @@ jobs:
         run: |
           $tag = "${{ github.ref_name }}"
           if (-not $tag) { $tag = "dev" }
-          $asset = "RedBullTracker-$tag-${{ env.RID }}.exe"
-          Copy-Item "publish/single/RedBullTracker.exe" -Destination $asset
+          $asset = "RedBullWidget-$tag-${{ env.RID }}.exe"
+          Copy-Item "publish/single/RedBullWidget.exe" -Destination $asset
           echo "EXE_ASSET=$asset" >> $env:GITHUB_OUTPUT
         id: pkg-exe
 
       # 2. Build portable zip (all files)
       - name: Publish for Zip
         run: |
-          dotnet publish apps/widget/RedBullTracker.csproj `
+          dotnet publish apps/widget/RedBullWidget.csproj `
             --configuration Release `
             --runtime ${{ env.RID }} `
             -p:Platform=${{ env.PLATFORM }} `
@@ -100,7 +100,7 @@ jobs:
         run: |
           $tag = "${{ github.ref_name }}"
           if (-not $tag) { $tag = "dev" }
-          $asset = "RedBullTracker-$tag-${{ env.RID }}.zip"
+          $asset = "RedBullWidget-$tag-${{ env.RID }}.zip"
           Compress-Archive -Path "publish/zip/*.exe" -DestinationPath $asset
           echo "ZIP_ASSET=$asset" >> $env:GITHUB_OUTPUT
         id: pkg-zip
@@ -123,7 +123,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
-          name: redbulltracker-${{ env.RID }}
+          name: redbullwidget-${{ env.RID }}
           path: |
             ${{ steps.pkg-exe.outputs.EXE_ASSET }}
             ${{ steps.pkg-zip.outputs.ZIP_ASSET }}
