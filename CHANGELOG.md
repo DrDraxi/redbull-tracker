@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [v4.3.0] - 2026-12-01
+
+### Added
+
+- Move the widget to another monitor: drag it up off the taskbar and it becomes a bubble with a Red Bull can; drop it on any taskbar. Releasing it elsewhere or pressing Esc puts it back. The monitor is remembered
+
 ## [v4.2.1] - 2026-11-26
 
 ### Changed

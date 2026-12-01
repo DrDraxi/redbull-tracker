@@ -32,6 +32,8 @@ public sealed class RedBullApp
             Menu = BuildMenu,
             MenuModifier = MenuModifier.Ctrl,
             OverflowTop = CanMotion.Overflow, // cans pop out above the taskbar
+            // Shown in the bubble while the widget is dragged off the taskbar (e.g. to another monitor).
+            Icon = WidgetImage.FromResource(typeof(RedBullApp).Assembly, "RedBullTracker.Assets.redbull-default.png"),
         });
 
         var (mode, problem) = _config.Mode;
